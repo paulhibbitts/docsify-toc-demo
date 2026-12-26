@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Table of Contents Plugin Demo</title>
+    <meta name="description" content="A standard Docsify 5 site with a table of contents for its pages.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <!-- Core Theme -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@5/dist/themes/core.min.css">
+
+    <!-- Table of Contents styles -->
+    <link rel="stylesheet" href="assets/vendor/docsify-toc/toc.css">
+  </head>
+  <body class="loading">
+    <div id="app"></div>
+
+    <!-- Configuration -->
+    <script>
+      window.$docsify = {
+        name: 'Table of Contents Plugin Demo',
+        loadSidebar: true,
+        auto2top: true,
+
+        // Table of Contents settings
+        toc: {
+          headings: 'h2, h3',
+          title: 'On this page',
+        },
+      };
+    </script>
+
+    <!-- Docsify.js -->
+    <script src="https://cdn.jsdelivr.net/npm/docsify@5"></script>
+
+    <!-- Table of Contents plugin (after the settings above) -->
+    <script src="assets/vendor/docsify-toc/toc.js"></script>
+  </body>
+</html>

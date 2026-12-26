@@ -1,0 +1,282 @@
+.content *::-webkit-scrollbar {
+  background-color: transparent;
+  width: 12px;
+}
+.content *::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+.content *::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  border: 3px solid transparent;
+  background-color: rgba(0,0,0,0.3);
+  background-clip: content-box;
+}
+.content {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
+  padding-left: 12px;
+  padding-right: 12px;
+  container-type: inline-size;
+  container-name: page-content;
+}
+/* Specific style for .token.content inside code blocks */
+.content code .token.content {
+  display: inline;
+}
+/* A page without a ToC keeps its usual layout, apart from where its text starts (see below) */
+.nav:empty {
+  display: none;
+}
+.content:has(> .nav:empty) {
+  display: block;
+  padding-left: 0;
+  padding-right: 0;
+}
+/* Docsify-This sets --page-max-width when the page address has a width */
+.nav:empty ~ .markdown-section {
+  width: var(--page-max-width, var(--content-max-width));
+}
+
+:where(.nav:not(:empty)) ~ .markdown-section {
+  flex: 1 1 0%;
+  min-width: 0;
+  max-width: var(--content-max-width, 840px);
+  /* Spare space goes to the left of the text, up to the ToC's width, to center the text */
+  margin-left: clamp(20px, 100% - var(--content-max-width, 840px) - var(--toc-width, 440px) - 20px, var(--toc-width, 440px) + 20px);
+  margin-right: 20px; /* DOCSIFY v5 */
+}
+
+.nav {
+  width: var(--toc-width, 440px);
+  min-width: 340px;
+  align-self: flex-start;
+  flex: 0 0 auto;
+}
+aside.nav.nothing {
+  width: 0;
+}
+body:has(.app-nav) .nav {
+  margin-top: var(--toc-navbar-height, 0px);
+}
+
+.page_toc {
+  border-left-style: solid;
+  border-left-width: 1px;
+  border-left-color: var(--border-color, rgba(0, 0, 0, 0.07));
+  border-image-slice: 1;
+  padding-left: 5px;
+  position: -webkit-sticky;
+  position: fixed;
+  overflow: auto;
+  max-height: calc(100vh - 1.4rem);
+  top: 1.4rem;
+  bottom: auto;
+  margin-right: 10px;
+  scrollbar-width: thin !important;
+  scrollbar-color: grey transparent;
+}
+body:has(.app-nav) .page_toc {
+  top: calc(var(--toc-navbar-height, 0px) + 1.5rem);
+  max-height: calc(100vh - var(--toc-navbar-height, 0px) - 1.5rem);
+}
+
+.page_toc a > * {
+  pointer-events: none;
+}
+
+.page_toc code {
+  background-color: var(--code-bg, #f8f8f8);
+  border-radius: 2px;
+  color: #e96900;
+  font-family: 'Roboto Mono', Monaco, courier, monospace;
+  font-size: 0.8rem;
+  margin: 0 2px;
+  padding: 3px 5px;
+}
+
+.page_toc p.title {
+  margin: 0px 0 0px 9px;
+  padding-top: 18px;
+  padding-bottom: 2px;
+  font-weight: 400;
+  font-size: 1.2em;
+}
+.page_toc p.title:empty {
+  display: none;
+}
+.page_toc .anchor:hover:after {
+  content: "";
+}
+
+.page_toc ul {
+  list-style-type: none;
+  margin-top: 0px;
+  padding-left: 10px;
+  color: var(--color-mono-max, black); /* DOCSIFY v5 */
+  text-decoration: none;
+  font-weight: 400;
+  line-height: 1.2em;
+}
+
+.page_toc ul a:hover span {
+  border-bottom: none !important;
+  text-decoration:underline !important;
+}
+
+.page_toc ul a {
+  color: var(--color-mono-max, black); /* DOCSIFY v5 */
+  text-decoration: none;
+  font-weight: 400;
+  line-height: 1.2em;
+}
+
+.page_toc ul li {
+  padding-top: 7px;
+}
+
+/* Mobile-only accordion toggle; inert on desktop where the ToC is always visible. */
+.page_toc-toggle {
+  display: none;
+}
+.page_toc-panel {
+  max-height: none;
+  overflow: visible;
+}
+
+@container page-content (max-width: 980px) {
+  .page_toc {
+    position: relative;
+    top: 0;
+    padding: 0;
+    margin-right: 0;
+    border: none;
+    font-size: 1.0em;
+  }
+  body:has(.app-nav) .page_toc {
+    top: 0;
+  }
+  .page_toc:not(.open) {
+    padding-bottom: 6px;
+  }
+  .nav {
+    flex: 1 1 100%;
+    margin: 0 auto;
+    width: 100%;
+    min-width: 0;
+  }
+  .page_toc p.title {
+    display: none;
+  }
+  .page_toc-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 0 4px;
+    padding: 10px calc(var(--content-margin-inline, 20px) - 12px);
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.07));
+    font: inherit;
+    font-size: 1.1em;
+    font-weight: 400;
+    color: var(--color-mono-max, black);
+    cursor: pointer;
+  }
+  .page_toc-toggle::after {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid currentColor;
+    transition: transform 0.2s ease;
+  }
+  .page_toc.open .page_toc-toggle::after {
+    transform: rotate(180deg);
+  }
+  .page_toc-panel {
+    max-height: 0;
+    visibility: hidden; /* keeps the links out of the keyboard order while closed */
+    padding: 0 calc(var(--content-margin-inline, 20px) - 12px) 0 calc(var(--content-margin-inline, 20px) - 22px);
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .page_toc.open .page_toc-panel {
+    max-height: 60vh;
+    visibility: visible;
+    overflow-y: auto;
+  }
+  /* Taller links are easier to tap */
+  .page_toc ul li {
+    padding-top: 0;
+  }
+  .page_toc ul a {
+    display: block;
+    padding: 6px 0;
+  }
+  .page_toc-panel > ul > li:first-child {
+    padding-top: 5px;
+  }
+  :where(.nav:not(:empty)) ~ .markdown-section {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding-left: calc(var(--content-margin-inline, 20px) - 12px);
+    padding-right: calc(var(--content-margin-inline, 20px) - 12px);
+  }
+  body:has(.app-nav) :where(.nav:not(:empty)) ~ .markdown-section {
+    margin-top: 0;
+  }
+}
+
+/* Only when there is room for the ToC beside the page */
+@container page-content (width > 980px) {
+  /* With a sidebar, a page without a ToC starts at the same place as a page with one.
+     A page that hides the sidebar (with its own <style>) stays centered. */
+  body:has(.sidebar) .nav:empty ~ .markdown-section:not(:has(> style)) {
+    max-width: calc(100% - 64px);
+    margin-left: clamp(32px, 100% - var(--content-max-width, 840px) - var(--toc-width, 440px) - 32px, max(var(--toc-width, 440px) + 32px, 50% - var(--content-max-width, 840px) / 2));
+  }
+  /* Slightly smaller on sites with a sidebar, open or closed */
+  body:has(.sidebar) .page_toc {
+    font-size: 0.9em;
+  }
+  /* The heading being read. Mixing in the text color keeps it readable in dark mode. */
+  .page_toc ul a {
+    display: block;
+  }
+  /* Docsify's own themes leave --link-color empty. The highlighted link then takes this color. */
+  .page_toc ul li:has(> a.active) {
+    color: color-mix(in srgb, var(--theme-color, #0374B5) 65%, var(--color-mono-max, black));
+  }
+  .page_toc ul a.active {
+    position: relative;
+    color: color-mix(in srgb, var(--link-color, #0374B5) 65%, var(--color-mono-max, black));
+  }
+  .page_toc ul a.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -15px;
+    border-left: 2px solid;
+  }
+  /* Indented headings: 10px more per level, to stay beside the ToC's own line */
+  .page_toc ul ul a.active::before {
+    left: -25px;
+  }
+  .page_toc ul ul ul a.active::before {
+    left: -35px;
+  }
+  .page_toc ul ul ul ul a.active::before {
+    left: -45px;
+  }
+}

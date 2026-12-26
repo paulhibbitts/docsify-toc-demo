@@ -1,0 +1,4 @@
+- [Home](/)
+- [A longer page](longer-page.md)
+- [A short page](short-page.md)
+- [Plugin on GitHub](https://github.com/paulhibbitts/docsify-toc)
